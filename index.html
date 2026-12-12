@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retriv: flashcards you answer out loud</title>
+<meta name="description" content="Retriv turns your notes into questions you answer out loud, and tells you right away if you got it. Free for iPhone and iPad.">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="color-scheme" content="light">
+<meta name="apple-itunes-app" content="app-id=6785891588">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retriv: flashcards you answer out loud">
+<meta property="og:description" content="Turn a page of notes into questions, say the answers, and know right away if you got them.">
+<!-- Once the site has an address, make this the full URL (https://…/assets/share.jpg) so link previews show the picture. -->
+<meta property="og:image" content="assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Retriv",
+  "operatingSystem": "iOS 26.2 or later",
+  "applicationCategory": "EducationalApplication",
+  "url": "https://apps.apple.com/us/app/retriv/id6785891588",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Indigo Transistor", "url": "https://indigotransistor.com" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main" aria-label="Retriv, top of page">
+    <img src="assets/mark.png" width="157" height="192" alt="">
+    <span>Retriv</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#lessons">Lessons</a>
+    <a href="#classrooms">Classrooms</a>
+    <a href="#version-5">Version 5</a>
+    <a href="https://indigotransistor.com/support">Support</a>
+  </nav>
+  <a class="button small" href="https://apps.apple.com/us/app/retriv/id6785891588">Get the app</a>
+</header>
+
+<main id="main">
+
+  <!-- ───────── Hero ───────── -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span class="inked">Say the answer.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 C60 3 120 9 180 6 S270 4 297 6"/><path d="M8 9 C80 6 150 10 210 8 S280 6 292 8"/></svg></span> <span class="line">Remember more.</span></h1>
+        <p class="lede">Retriv asks the question. You answer out loud, and you know right away if you got it.</p>
+        <a class="button" href="https://apps.apple.com/us/app/retriv/id6785891588">Get Retriv on the App Store</a>
+        <p class="fine">Free for iPhone and iPad, iOS 26.2 or later.</p>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="stack">
+          <div class="card takes">
+
+            <div class="take is-active" data-take="formula">
+              <p class="question">What is the quadratic formula?</p>
+              <div class="answer">
+                <math display="block" aria-label="x equals negative b plus or minus the square root of b squared minus four a c, all over two a">
+                  <mrow>
+                    <mrow data-i="0"><mi>x</mi><mo>=</mo></mrow>
+                    <mfrac data-i="6">
+                      <mrow>
+                        <mrow data-i="1"><mo form="prefix">−</mo><mi>b</mi></mrow>
+                        <mrow data-i="2"><mo form="infix">±</mo></mrow>
+                        <msqrt data-i="3">
+                          <mrow data-i="4"><msup><mi>b</mi><mn>2</mn></msup></mrow>
+                          <mrow data-i="5"><mo form="infix">−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow>
+                        </msqrt>
+                      </mrow>
+                      <mrow data-i="6"><mn>2</mn><mi>a</mi></mrow>
+                    </mfrac>
+                  </mrow>
+                </math>
+              </div>
+              <p class="said"><span data-i="0">x equals</span> <span data-i="1">negative b</span> <span data-i="2">plus or minus</span> <span data-i="3">the square root of</span> <span data-i="4">b squared</span> <span data-i="5">minus four a c</span> <span data-i="6">all over two a</span></p>
+            </div>
+
+            <div class="take" data-take="circle">
+              <p class="question">What is the area of a circle?</p>
+              <div class="answer">
+                <math display="block" aria-label="A equals pi r squared">
+                  <mrow>
+                    <mrow data-i="0"><mi>A</mi><mo>=</mo></mrow>
+                    <mrow data-i="1"><mi>π</mi></mrow>
+                    <msup><mrow data-i="2"><mi>r</mi></mrow><mrow data-i="3"><mn>2</mn></mrow></msup>
+                  </mrow>
+                </math>
+              </div>
+              <p class="said"><span data-i="0">A equals</span> <span data-i="1">pi</span> <span data-i="2">r</span> <span data-i="3">squared</span></p>
+            </div>
+
+            <div class="take" data-take="word">
+              <p class="question">What does “ubiquitous” mean?</p>
+              <div class="answer words"><span data-i="0">Found</span> <span data-i="1">everywhere</span></div>
+              <p class="said"><span data-i="0">found</span> <span data-i="1">everywhere</span></p>
+            </div>
+
+            <p class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 9.5 19 20.5 6"/></svg>Correct</p>
+          </div>
+        </div>
+
+        <div class="wave" aria-hidden="true"></div>
+
+        <div class="picker" role="group" aria-label="Hear another answer">
+          <button type="button" data-play="formula" aria-pressed="true">A formula</button>
+          <button type="button" data-play="circle" aria-pressed="false">A shorter one</button>
+          <button type="button" data-play="word" aria-pressed="false">A definition</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Half Dome and the High Sierra, from the same points the app draws (SierraSkyline.swift) -->
+    <svg class="skyline" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#e0e1d6" d="M0 340 0 245 72 190 132 224 204 150 264 197 348 129 408 177 480 156 564 102 624 163 696 136 792 88 852 143 936 116 1020 68 1092 129 1152 102 1200 150V340Z"/>
+      <g class="pen faint"><path id="crest" d="M0 245 72 190 132 224 204 150 264 197 348 129 408 177 480 156 564 102 624 163 696 136 792 88 852 143 936 116 1020 68 1092 129 1152 102 1200 150"/><use href="#crest" x="1.4" y="-1.1"/></g>
+      <path fill="#d0d0cd" d="M192 340 288 265Q432 122 696 122 744 116 762 136L798 272Q864 292 960 313V340Z"/>
+      <g class="pen"><path id="dome" d="M288 265Q432 122 696 122 744 116 762 136L798 272Q864 292 960 313"/><use href="#dome" x="1.4" y="-1.1"/></g>
+      <path class="pen thin" d="M776 156 784 224M786 170 793 252M768 197 775 238"/>
+      <path fill="#e6dbbe" d="M0 340V306Q240 238 552 292 912 224 1200 286V340Z"/>
+      <g class="pen faint"><path id="hills" d="M0 306Q240 238 552 292 912 224 1200 286"/><use href="#hills" x="1.4" y="-1.1"/></g>
+    </svg>
+  </section>
+
+  <!-- ───────── Page to lesson ───────── -->
+  <section class="ground" id="lessons">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Snap a page. Get a lesson.</h2>
+        <p>Photograph your notes, slides or a textbook page, and Retriv writes the questions. You check every card before it’s saved.</p>
+      </div>
+
+      <div class="page-to-cards">
+        <figure class="notes">
+          <figcaption>Photosynthesis</figcaption>
+          <p>Plants use light, water and carbon dioxide to make <mark>glucose</mark>, which they burn or store.</p>
+          <p><mark>Chlorophyll</mark> absorbs red and blue light and reflects green. That’s why leaves look green.</p>
+          <p>Light reactions happen in the thylakoids. The Calvin cycle happens in <mark>the stroma</mark>.</p>
+        </figure>
+        <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 34C34 18 70 16 108 30"/><path d="M92 16 110 31 90 42"/></svg>
+        <ul class="made" aria-label="Cards made from the page">
+          <li class="card"><span>What sugar do plants make in photosynthesis?</span><b>Glucose</b></li>
+          <li class="card"><span>Which pigment absorbs red and blue light?</span><b>Chlorophyll</b></li>
+          <li class="card"><span>Where does the Calvin cycle happen?</span><b>The stroma</b></li>
+        </ul>
+      </div>
+
+      <dl class="ways three">
+        <div><dt>Have a worksheet?</dt><dd>Scan the questions and answers, and each one becomes a card.</dd></div>
+        <div><dt>Have a pile of photos?</dt><dd>Pick up to 10 and Retriv sorts them into cards.</dd></div>
+        <div><dt>Rather do it yourself?</dt><dd>Write your own cards, with pictures, or start from a ready-made lesson in the Library.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────── Try the lesson ───────── -->
+  <section class="try" id="try">
+    <div class="wrap try-grid">
+      <div class="try-copy">
+        <h2>Now take that lesson.</h2>
+        <p>Here it is as multiple choice. The wrong answers are close relatives of the right one, so you have to know it. Miss a card and it comes back in a Recap Round until you’ve got it.</p>
+        <dl class="ways">
+          <div><dt>Say it</dt><dd>Hear the question and say the answer.</dd></div>
+          <div><dt>Type it</dt><dd>With a full math keyboard for fractions, powers and roots.</dd></div>
+          <div><dt>Multiple choice</dt><dd>Four options, close enough to make you think.</dd></div>
+          <div><dt>Smart</dt><dd>Multiple choice while a card is new, out loud once you know it.</dd></div>
+        </dl>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <div class="quiz-top">
+          <span class="count" id="quiz-count">1 / 3</span>
+          <span class="track" aria-hidden="true"><i id="quiz-bar"></i></span>
+          <span class="round" id="quiz-round">Lesson</span>
+        </div>
+        <div class="stack">
+          <div class="card quiz-card" id="quiz-card" tabindex="-1">
+            <p class="question" id="quiz-question">What sugar do plants make in photosynthesis?</p>
+          </div>
+        </div>
+        <div class="options" id="quiz-options" role="group" aria-labelledby="quiz-question">
+          <button type="button"><i>A</i><span>Fructose</span></button>
+          <button type="button"><i>B</i><span>Glucose</span></button>
+          <button type="button"><i>C</i><span>Sucrose</span></button>
+          <button type="button"><i>D</i><span>Lactose</span></button>
+        </div>
+        <div class="quiz-foot">
+          <p id="quiz-note" role="status">Pick an answer.</p>
+          <button type="button" class="button light" id="quiz-next" hidden>Next card</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Aloft and staying on track ───────── -->
+  <section class="plain">
+    <div class="wrap">
+      <img class="aloft" src="assets/aloft.webp" width="1400" height="495" loading="lazy" alt="Aloft, a game in Retriv: a small plane flies past a row of colored balloons in a pale blue sky.">
+      <div class="side-by-side">
+        <div>
+          <h2>Guess the word before the balloons pop.</h2>
+          <p>Aloft is a word game inside Retriv, for the days when another round of cards sounds like too much.</p>
+        </div>
+        <div>
+          <h2>Keep going tomorrow.</h2>
+          <p>Set a daily goal and reminders on the days you choose. Your scores and progress are saved for every lesson, and a half-finished Recap Round waits for you on the Home screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Classrooms ───────── -->
+  <section class="plain" id="classrooms">
+    <div class="wrap class-grid">
+      <div class="class-card" role="img" aria-label="A class in Retriv, called Biology, period 3, with its six-character class code.">
+        <span class="class-role">Teaching</span>
+        <strong>Biology, period 3</strong>
+        <span class="class-code">Code <b>ABC123</b></span>
+      </div>
+      <div>
+        <h2>One code, and the whole class is in.</h2>
+        <p>Teachers create a class and share its 6&#8209;character code. Students type it in and study the lessons their teacher shares.</p>
+        <p>Teachers can follow the class’s progress on those lessons and post announcements. Lessons students make for themselves stay private.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Version 5 ─────────
+       These features aren't on the App Store yet (it has 3.0).
+       When version 5 is out: change the heading's "Coming in version 5" line,
+       drop "will" from the copy below, and add Spanish to the fine print in the hero. -->
+  <section class="plain" id="version-5">
+    <div class="wrap">
+      <div class="pond card">
+        <img src="assets/pond.webp" width="1702" height="377" loading="lazy" alt="A cartoon beaver holding a twig on the bank of a pond, next to the start of a log dam.">
+        <div class="pond-copy">
+          <p class="soon">Coming in version 5</p>
+          <h2>Study, and a beaver moves in.</h2>
+          <p>Every card you answer will feed it, and every right answer is a stick for its dam. Keep going and a family moves in. Stop, and the dam washes away.</p>
+        </div>
+      </div>
+      <dl class="ways three soon-list">
+        <div><dt>Hands-free</dt><dd>Retriv asks, listens and moves on by itself, even with the phone locked.</dd></div>
+        <div><dt>Match</dt><dd>Pair questions with answers against the clock, using your own cards.</dd></div>
+        <div><dt>Lessons from anything</dt><dd>Import a PDF, paste a link to an article or a YouTube lecture, or record a class.</dd></div>
+        <div><dt>No account needed</dt><dd>Open the app and start studying. Sign in later for classes, backup or AI lessons.</dd></div>
+        <div><dt>Badges and streak savers</dt><dd>Fourteen badges to earn, and a streak that survives a missed day.</dd></div>
+        <div><dt lang="es">En español</dt><dd>The whole app in Spanish as well as English.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────── Privacy ───────── -->
+  <section class="plain privacy">
+    <div class="wrap side-by-side">
+      <h2>What happens to your voice and your notes.</h2>
+      <div>
+        <p>Your spoken answers are turned into text by Apple’s speech recognition. Retriv never stores your audio.</p>
+        <p>Photos you scan are sent to Google’s Gemini to be turned into cards, only after you agree. They aren’t kept once they’ve been read, unless you choose to keep the picture on a card.</p>
+        <p>There are no ads, and we never sell your data. <a href="https://indigotransistor.com/privacy-policy">Read the privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Close ───────── -->
+  <section class="close">
+    <div class="close-inner">
+      <h2>Put the notes down. Say&nbsp;it.</h2>
+      <a class="button light" href="https://apps.apple.com/us/app/retriv/id6785891588">Get Retriv on the App Store</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Indigo Transistor</p>
+    <nav aria-label="Footer">
+      <a href="https://indigotransistor.com/support">Support</a>
+      <a href="mailto:retrievalduck@gmail.com">Email us</a>
+      <a href="https://indigotransistor.com/privacy-policy">Privacy</a>
+      <a href="https://indigotransistor.com/privacy-policy-es" lang="es">Privacidad</a>
+      <a href="https://indigotransistor.com/terms-of-service">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
