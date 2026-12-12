@@ -2,6 +2,8 @@
 
 The website for [Retriv](https://apps.apple.com/us/app/retriv/id6785891588), the study app you answer out loud.
 
+Live at <https://filehippo.github.io/retrivapp/>. GitHub Pages republishes it every time `main` is pushed.
+
 Plain HTML, CSS and JavaScript. There is nothing to install or build.
 
 | File | What it is |
