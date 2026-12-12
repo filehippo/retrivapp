@@ -239,6 +239,28 @@ p + p { margin-top: .9rem; }
 .soon { color: #93500f; font-weight: 600; }
 .soon-list { margin-top: 2.5rem; }
 
+/* ───────── FAQ ───────── */
+.faq-list { display: grid; gap: .75rem; margin-top: 2rem; max-width: 48rem; }
+.faq-list details { border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+.faq-list summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.1rem 1.35rem; cursor: pointer; list-style: none;
+  font: 600 1.05rem/1.4 var(--sans); color: var(--ink);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+"; flex: none; font: 400 1.5rem/1 var(--sans); color: var(--sage);
+  transition: transform .18s ease;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details[open] summary { padding-bottom: .4rem; }
+.faq-list p { margin: 0; padding: 0 1.35rem 1.25rem; color: var(--soft); }
+.faq-list summary:focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 2px; border-radius: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list summary::after { transition: none; }
+}
+
 .privacy { padding-bottom: var(--gap); }
 
 .close { position: relative; display: grid; place-items: center; min-height: clamp(24rem, 42vw, 34rem); padding: 4rem var(--gutter); background: #7f8f6f url(assets/sequoias.webp) center bottom / cover; text-align: center; }
