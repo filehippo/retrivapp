@@ -53,7 +53,7 @@
   <a class="button small" href="https://apps.apple.com/us/app/retriv/id6785891588">Get the app</a>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ───────── Hero ───────── -->
   <section class="hero">
@@ -62,7 +62,7 @@
         <h1><span class="inked">Say the answer.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 C60 3 120 9 180 6 S270 4 297 6"/><path d="M8 9 C80 6 150 10 210 8 S280 6 292 8"/></svg></span> <span class="line">Remember more.</span></h1>
         <p class="lede">Retriv asks the question. You answer out loud, and you know right away if you got it.</p>
         <a class="button" href="https://apps.apple.com/us/app/retriv/id6785891588">Get Retriv on the App Store</a>
-        <p class="fine">Free for iPhone and iPad, iOS 26.2 or later.</p>
+        <p class="fine">Free for iPhone and iPad, iOS 26.2 or later. For ages 13 and up.</p>
       </div>
 
       <div class="demo" id="demo">
@@ -116,9 +116,13 @@
           </div>
         </div>
 
-        <div class="wave" aria-hidden="true"></div>
+        <div class="voice">
+          <div class="wave" aria-hidden="true"></div>
+          <button type="button" id="demo-toggle" hidden>Stop</button>
+        </div>
+        <p class="vh" id="demo-status" role="status"></p>
 
-        <div class="picker" role="group" aria-label="Hear another answer">
+        <div class="picker" role="group" aria-label="See another answer">
           <button type="button" data-play="formula" aria-pressed="true">A formula</button>
           <button type="button" data-play="circle" aria-pressed="false">A shorter one</button>
           <button type="button" data-play="word" aria-pressed="false">A definition</button>
@@ -143,7 +147,7 @@
     <div class="wrap">
       <div class="intro">
         <h2>Snap a page. Get a lesson.</h2>
-        <p>Photograph your notes, slides or a textbook page, and Retriv writes the questions. You check every card before it’s saved.</p>
+        <p>Photograph your notes, slides or a textbook page, and Retriv writes the questions. AI can get things wrong, so you check every card before it’s saved.</p>
       </div>
 
       <div class="page-to-cards">
@@ -190,8 +194,8 @@
           <span class="round" id="quiz-round">Lesson</span>
         </div>
         <div class="stack">
-          <div class="card quiz-card" id="quiz-card" tabindex="-1">
-            <p class="question" id="quiz-question">What sugar do plants make in photosynthesis?</p>
+          <div class="card quiz-card">
+            <p class="question" id="quiz-question" tabindex="-1">What sugar do plants make in photosynthesis?</p>
           </div>
         </div>
         <div class="options" id="quiz-options" role="group" aria-labelledby="quiz-question">
@@ -237,6 +241,7 @@
         <h2>One code, and the whole class is in.</h2>
         <p>Teachers create a class and share its 6&#8209;character code. Students type it in and study the lessons their teacher shares.</p>
         <p>Teachers can follow the class’s progress on those lessons and post announcements. Lessons students make for themselves stay private.</p>
+        <p>Retriv is for students 13 and older. Until they’re legal adults, a parent, guardian or teacher has to agree to the terms for them. Teachers are responsible for any consent their school or local law requires.</p>
       </div>
     </div>
   </section>
@@ -258,7 +263,7 @@
       <dl class="ways three soon-list">
         <div><dt>Hands-free</dt><dd>Retriv asks, listens and moves on by itself, even with the phone locked.</dd></div>
         <div><dt>Match</dt><dd>Pair questions with answers against the clock, using your own cards.</dd></div>
-        <div><dt>Lessons from anything</dt><dd>Import a PDF, paste a link to an article or a YouTube lecture, or record a class.</dd></div>
+        <div><dt>Lessons from anything</dt><dd>Import a PDF, paste a link to an article or a YouTube lecture, or record a class you have permission to record.</dd></div>
         <div><dt>No account needed</dt><dd>Open the app and start studying. Sign in later for classes, backup or AI lessons.</dd></div>
         <div><dt>Badges and streak savers</dt><dd>Fourteen badges to earn, and a streak that survives a missed day.</dd></div>
         <div><dt lang="es">En español</dt><dd>The whole app in Spanish as well as English.</dd></div>
@@ -271,9 +276,10 @@
     <div class="wrap side-by-side">
       <h2>What happens to your voice and your notes.</h2>
       <div>
-        <p>Your spoken answers are turned into text by Apple’s speech recognition. Retriv never stores your audio.</p>
-        <p>Photos you scan are sent to Google’s Gemini to be turned into cards, only after you agree. They aren’t kept once they’ve been read, unless you choose to keep the picture on a card.</p>
+        <p>Your spoken answers are turned into text by Apple’s speech recognition, on your device or on Apple’s servers. Retriv doesn’t store the audio. When Retriv reads a card aloud, the card’s text is sent to Google to make the voice.</p>
+        <p>Photos you scan are sent to Google’s Gemini to be turned into cards, so don’t scan pages with private information on them. They aren’t kept once they’ve been read, unless you choose to keep the picture on a card.</p>
         <p>There are no ads, and we never sell your data. <a href="https://indigotransistor.com/privacy-policy">Read the privacy policy</a></p>
+        <p>This website has no cookies, ads or trackers. GitHub hosts it and logs visitors’ IP addresses for security.</p>
       </div>
     </div>
   </section>
@@ -295,8 +301,10 @@
       <a href="mailto:retrievalduck@gmail.com">Email us</a>
       <a href="https://indigotransistor.com/privacy-policy">Privacy</a>
       <a href="https://indigotransistor.com/terms-of-service">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
       <a href="es/" lang="es" hreflang="es">Español</a>
     </nav>
+    <p class="marks">Apple, App Store, iPhone and iPad are trademarks of Apple Inc. Google, Gemini and YouTube are trademarks of Google LLC. Retriv isn’t affiliated with or endorsed by either company.</p>
   </div>
 </footer>
 
