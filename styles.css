@@ -99,6 +99,8 @@ p + p { margin-top: .9rem; }
   font: 700 1.5rem/1 var(--serif); letter-spacing: -.01em; }
 .brand img { width: 1.75rem; }
 .top nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.lang { color: var(--ink); padding: .5rem 0; }
+.top nav a, .top .button { white-space: nowrap; }
 .top nav a { color: var(--ink); text-decoration: none; padding: .5rem 0; }
 .top nav a:hover { text-decoration: underline; text-decoration-color: var(--poppy); text-decoration-thickness: 2px; }
 
@@ -107,6 +109,7 @@ p + p { margin-top: .9rem; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .lede { margin: 1.6rem 0 2rem; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.5; max-width: 27em; }
 .fine { margin-top: .9rem; color: var(--soft); font-size: .95rem; }
+.notice { max-width: 25rem; margin-top: 1rem; padding-left: .9rem; border-left: 3px solid var(--poppy); font-size: 1rem; line-height: 1.5; }
 .inked { position: relative; display: inline-block; white-space: nowrap; }
 .line { display: inline-block; }
 .inked svg { position: absolute; left: -1%; bottom: -.13em; width: 102%; height: .17em; overflow: visible; }
@@ -129,6 +132,7 @@ p + p { margin-top: .9rem; }
 .answer.words { display: flex; gap: .3em; align-items: center; justify-content: center; font: 700 clamp(1.7rem, 3.6vw, 2.5rem)/1.1 var(--serif); }
 .said { min-height: 4.8em; padding-top: .9rem; border-top: 1px dashed var(--line); color: var(--soft); font-size: 1.05rem; line-height: 1.5; }
 .said::before { content: "“"; } .said::after { content: "”"; }
+.said:lang(es)::before { content: "«"; } .said:lang(es)::after { content: "»"; }
 .verdict { grid-area: 2 / 1; display: flex; align-items: center; justify-content: center; gap: .45rem; margin: 0; padding-top: .4rem; font-weight: 600; color: var(--sage-deep); }
 .verdict svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -191,7 +195,7 @@ p + p { margin-top: .9rem; }
 .track i { display: block; height: 100%; width: 0; border-radius: 4px; background: #f0b05f; transition: width .3s ease-out; }
 .quiz-card { display: grid; place-items: center; min-height: clamp(11rem, 20vw, 15rem); padding: 1.75rem; text-align: center; }
 .quiz-card .question { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
-.options { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: 1rem; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: 1rem; }
 .options button {
   display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; padding: .6rem .85rem; text-align: left;
   background: var(--card); border: 2px solid transparent; border-radius: 1.05rem; cursor: pointer;
@@ -242,6 +246,8 @@ footer { background: var(--sage-dark); color: #e6eadc; }
 
 /* ───────── Smaller screens ───────── */
 @media (max-width: 56rem) {
+  .top, .top nav { gap: 1.25rem; }
+  .top nav .also-below { display: none; }
   .hero-grid, .try-grid, .class-grid { grid-template-columns: minmax(0, 1fr); }
   .page-to-cards { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .arrow { width: 4.5rem; margin: 0 auto; transform: rotate(80deg); }
@@ -251,6 +257,8 @@ footer { background: var(--sage-dark); color: #e6eadc; }
   h1 { font-size: clamp(1.9rem, 10.2vw, 2.9rem); }
   .top { justify-content: space-between; }
   .top nav { display: none; }
+  .top { gap: .75rem; }
+  .lang { margin-left: auto; }
   .side-by-side, .pond-copy, .ways.three { grid-template-columns: minmax(0, 1fr); }
   .ways.three { gap: 1.25rem; }
   .pond-copy { gap: .75rem; }
@@ -258,8 +266,14 @@ footer { background: var(--sage-dark); color: #e6eadc; }
   .pond img { aspect-ratio: 16 / 8; object-fit: cover; object-position: 88% 100%; }
   .notes { padding-left: 3rem; padding-right: 1.1rem; font-size: 1.05rem; }
   .hero .button:not(.small) { width: 100%; }
-  .close { background-position: 59% bottom; }
+  .close { background-position: 56% bottom; }
+  .options { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .options button { min-height: 3.25rem; }
   .quiz-foot { align-items: flex-start; flex-direction: column; min-height: 8.5rem; }
+}
+
+@media (max-width: 22rem) {
+  .brand span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

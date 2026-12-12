@@ -47,12 +47,38 @@
   demo.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () => play(b.dataset.play)));
   play("formula");
 
-  /* ── The sample lesson: three cards, and a Recap Round for the misses ── */
-  const lesson = [
-    { q: "What sugar do plants make in photosynthesis?", a: "Glucose", options: ["Fructose", "Glucose", "Sucrose", "Lactose"] },
-    { q: "Which pigment absorbs red and blue light?", a: "Chlorophyll", options: ["Carotene", "Xanthophyll", "Chlorophyll", "Anthocyanin"] },
-    { q: "Where does the Calvin cycle happen?", a: "The stroma", options: ["The stroma", "The thylakoids", "The cytoplasm", "The mitochondria"] },
-  ];
+  /* ── The sample lesson: three cards, and a Recap Round for the misses ──
+     The words come from the page's language, so both pages share this file. */
+  const english = {
+    lesson: "Lesson", recap: "Recap Round", complete: "Complete",
+    pick: "Pick an answer.", again: "You missed this one. Try it again.",
+    correct: "Correct.", wrong: is => `Not quite. It’s ${is}. This card will come back.`,
+    next: "Next card", finish: "Finish", startRecap: "Start the Recap Round", repeatRecap: "Go again",
+    result: n => ["None on the first try, and now you know all three.", "1 of 3 on the first try, and now you know the rest.",
+      "2 of 3 on the first try, and now you know the rest.", "All three on the first try."][n],
+    closing: "Answering from memory is what makes it stick.", restart: "Take it again",
+    cards: [
+      { q: "What sugar do plants make in photosynthesis?", a: "Glucose", is: "glucose", options: ["Fructose", "Glucose", "Sucrose", "Lactose"] },
+      { q: "Which pigment absorbs red and blue light?", a: "Chlorophyll", is: "chlorophyll", options: ["Carotene", "Xanthophyll", "Chlorophyll", "Anthocyanin"] },
+      { q: "Where does the Calvin cycle happen?", a: "The stroma", is: "the stroma", options: ["The stroma", "The thylakoids", "The cytoplasm", "The mitochondria"] },
+    ],
+  };
+  const spanish = {
+    lesson: "Lección", recap: "Ronda de repaso", complete: "Completa",
+    pick: "Elige una respuesta.", again: "Esta la fallaste. Inténtalo otra vez.",
+    correct: "Correcto.", wrong: is => `Casi. Es ${is}. Esta tarjeta volverá.`,
+    next: "Siguiente tarjeta", finish: "Terminar", startRecap: "Empezar la Ronda de repaso", repeatRecap: "Otra vez",
+    result: n => ["Ninguna a la primera, y ahora ya te sabes las tres.", "1 de 3 a la primera, y ahora ya te sabes las demás.",
+      "2 de 3 a la primera, y ahora ya te sabes la otra.", "Las tres a la primera."][n],
+    closing: "Responder de memoria es lo que hace que se te quede.", restart: "Hacerla otra vez",
+    cards: [
+      { q: "¿Qué azúcar producen las plantas en la fotosíntesis?", a: "Glucosa", is: "la glucosa", options: ["Fructosa", "Glucosa", "Sacarosa", "Lactosa"] },
+      { q: "¿Qué pigmento absorbe la luz roja y la azul?", a: "Clorofila", is: "la clorofila", options: ["Caroteno", "Xantofila", "Clorofila", "Antocianina"] },
+      { q: "¿Dónde ocurre el ciclo de Calvin?", a: "El estroma", is: "el estroma", options: ["El estroma", "Los tilacoides", "El citoplasma", "Las mitocondrias"] },
+    ],
+  };
+  const words = document.documentElement.lang.startsWith("es") ? spanish : english;
+  const lesson = words.cards;
   const $ = id => document.getElementById(id);
   const card = $("quiz-card"), question = $("quiz-question"), options = $("quiz-options");
   const note = $("quiz-note"), next = $("quiz-next");
@@ -65,11 +91,11 @@
 
   function show() {
     const item = queue[position];
-    $("quiz-round").textContent = recap ? "Recap Round" : "Lesson";
+    $("quiz-round").textContent = recap ? words.recap : words.lesson;
     $("quiz-count").textContent = `${position + 1} / ${queue.length}`;
     $("quiz-bar").style.width = `${(position / queue.length) * 100}%`;
     question.textContent = item.q;
-    note.textContent = recap ? "You missed this one. Try it again." : "Pick an answer.";
+    note.textContent = recap ? words.again : words.pick;
     next.hidden = true;
     options.hidden = false;
     options.replaceChildren(...item.options.map((text, i) => {
@@ -94,28 +120,26 @@
     }
     if (right) {
       if (!recap) firstTry++;
-      note.textContent = "Correct.";
+      note.textContent = words.correct;
     } else {
       chosen.classList.add("wrong");
       missed.push(item);
-      note.textContent = `Not quite. It’s ${item.a.replace(/^The/, "the").replace(/^(Glucose|Chlorophyll)$/, m => m.toLowerCase())}. This card will come back.`;
+      note.textContent = words.wrong(item.is);
     }
     const last = position === queue.length - 1;
     $("quiz-bar").style.width = `${((position + 1) / queue.length) * 100}%`;
-    next.textContent = !last ? "Next card" : !missed.length ? "Finish" : recap ? "Go again" : "Start the Recap Round";
+    next.textContent = !last ? words.next : !missed.length ? words.finish : recap ? words.repeatRecap : words.startRecap;
     next.hidden = false;
   }
 
   function finish() {
-    question.textContent = firstTry === lesson.length
-      ? "All three on the first try."
-      : `${firstTry} of ${lesson.length} on the first try, and now you know the rest.`;
-    $("quiz-round").textContent = "Complete";
+    question.textContent = words.result(firstTry);
+    $("quiz-round").textContent = words.complete;
     $("quiz-count").textContent = `${lesson.length} / ${lesson.length}`;
     options.hidden = true;
     options.replaceChildren();
-    note.textContent = "Answering from memory is what makes it stick.";
-    next.textContent = "Take it again";
+    note.textContent = words.closing;
+    next.textContent = words.restart;
   }
 
   next.addEventListener("click", () => {

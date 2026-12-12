@@ -8,9 +8,10 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build.
 
 | File | What it is |
 |---|---|
-| `index.html` | All the page content |
+| `index.html` | The English page |
+| `es/index.html` | The Spanish page, written for Mexico |
 | `styles.css` | Colors, type and layout |
-| `script.js` | The spoken-answer card at the top and the sample quiz |
+| `script.js` | The spoken-answer card at the top and the sample quiz, in both languages |
 | `assets/` | Logo, artwork from the app, and the link-preview image |
 
 To see it on your computer, run this in the folder and open <http://localhost:8080>:
@@ -21,7 +22,11 @@ python3 -m http.server 8080
 
 ## When version 5 is on the App Store
 
-The "Coming in version 5" section describes features that aren't released yet. When they are, search `index.html` for `Version 5` and follow the note there.
+The "Coming in version 5" section describes features that aren't released yet. When they are, search `index.html` and `es/index.html` for `Version 5` and follow the notes there. The Spanish page also has a notice by the download button, saying the app is in English for now, that should be deleted.
+
+## Two languages
+
+The pages are separate files, so a change to the text of one needs the same change in the other. Spanish wording follows the app: Ronda de repaso, Dilo, Escríbelo, Opción múltiple, Parejas.
 
 ## Privacy, terms and support
 
